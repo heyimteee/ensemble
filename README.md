@@ -17,7 +17,7 @@ work, and a Work pane that shows what every agent is doing while each agent's
 native OpenCode session runs underneath.
 
 ```sh
-opencode plugin add @heyimteee/ensemble@0.1.1
+opencode plugin add @heyimteee/ensemble@0.1.2
 ```
 
 <a href="docs/README.md#see-it-in-motion">
@@ -118,12 +118,12 @@ an unverified host.
 Install the stable release and confirm the plugin list entry:
 
 ```sh
-opencode plugin add @heyimteee/ensemble@0.1.1
+opencode plugin add @heyimteee/ensemble@0.1.2
 opencode plugin list
 ```
 
 ```text
-ensemble.v2  0.1.1  @heyimteee/ensemble@0.1.1
+ensemble.v2  0.1.2  @heyimteee/ensemble@0.1.2
 ```
 
 Restart OpenCode, then open the workspace from the command palette or with
@@ -192,7 +192,7 @@ before filing.
 
 ## Known limitations
 
-- **Stable is `0.1.1`.** npm `latest` points at `0.1.1`; prereleases stay under
+- **Stable is `0.1.2`.** npm `latest` points at `0.1.2`; prereleases stay under
   `next` (`0.1.0-rc.3`). Pin the exact version for deliberate installs. This is
   a 0.x release, so minor versions may still change APIs. See the
   [changelog](CHANGELOG.md).
