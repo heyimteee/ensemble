@@ -12,8 +12,39 @@ prerelease history.
 
 ## [Unreleased]
 
-- No release is pending. `0.1.1` is the current stable release; prereleases
+- No release is pending. `0.1.2` is the current stable release; prereleases
   remain under the npm `next` tag.
+
+## [0.1.2] - 2026-12-10
+
+Dependency patch. Upgrades the TUI runtime to OpenTUI 0.9.17 so published
+installs no longer resolve the vulnerable `glob`/`minimatch` chain through
+`babel-plugin-module-resolver`.
+
+### Changed
+
+- `@opentui/core` and `@opentui/solid` move from 0.7.0 to 0.9.17.
+- `solid-js` moves from 1.9.12 to 1.9.20, and `babel-preset-solid` moves from
+  1.9.12 to 1.9.19.
+- The development `@opencode/plugin` dependency moves from 2.2.1 to 2.3.0.
+- A fresh consumer install of `@opentui/solid@0.9.17` no longer resolves
+  `babel-plugin-module-resolver`, `glob@9.3.5`, or `minimatch@8.0.7`, and
+  `npm audit --omit=dev` reports 0 vulnerabilities.
+
+### Unchanged
+
+- No Ensemble API, storage, permission, or supported-host behavior changed.
+- Supported hosts remain OpenCode 2.2.6, 2.2.7, and 2.3.0 on Linux/tmux, with
+  Node 22.23.4 or newer.
+
+### Verified
+
+- `npm run verify` passes with 2,189 tests on Node 22.23.4, 24.22.1, and
+  26.12.1.
+- `npm run docs:check` passes.
+- The fake E2E matrix and size matrix pass on the supported Linux host.
+- macOS native-first (18/18), Vera regression (39/39), and tool-surface checks
+  pass on Node 26.12.1 with OpenCode 2.3.0.
 
 ## [0.1.1] - 2026-11-17
 
