@@ -79,51 +79,131 @@ if (!reduced && window.matchMedia("(hover: hover)").matches) {
   }
 }
 
-/* ---------- Scroll-scrubbed statement + steps rail ---------- */
-const scrub = $("[data-scrub]")
-const stepsBar = $("[data-steps-bar]")
-const steps = $("[data-steps]")
-let words = []
-if (scrub) {
-  const text = scrub.textContent.trim().replace(/\s+/g, " ")
-  scrub.textContent = ""
-  scrub.setAttribute("aria-label", text)
-  for (const [index, word] of text.split(" ").entries()) {
-    const span = document.createElement("span")
-    span.className = "w"
-    span.setAttribute("aria-hidden", "true")
-    span.textContent = word
-    scrub.append(span)
-    if (index < text.split(" ").length - 1) scrub.append(" ")
-  }
-  words = $$(".w", scrub)
+/* ---------- Scroll scenes ----------
+   One passive scroll listener and one rAF per frame. Each scene writes a 0..1
+   progress custom property; CSS turns it into transform/opacity. */
+const clamp01 = (value) => Math.min(1, Math.max(0, value))
+const root = document.documentElement
+const scenes = []
+
+// Hero stage rises and un-tilts as it scrolls into view.
+const stage = $("[data-scene='stage'] .stage")
+if (stage && !reduced) {
+  scenes.push(() => {
+    const rect = stage.getBoundingClientRect()
+    const v = clamp01((window.innerHeight - rect.top) / (window.innerHeight * 0.75))
+    stage.style.setProperty("--sv", (0.35 + v * 0.65).toFixed(3))
+  })
 }
-let ticking = false
-function updateScrub() {
-  ticking = false
-  const viewport = window.innerHeight
-  if (scrub && words.length) {
-    const rect = scrub.getBoundingClientRect()
-    const start = viewport * 0.85
-    const end = viewport * 0.35
-    const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end + rect.height * 0.6)))
-    const lit = reduced ? words.length : Math.round(progress * words.length)
-    for (let index = 0; index < words.length; index++) words[index].classList.toggle("on", index < lit)
-  }
-  if (stepsBar && steps) {
-    const rect = steps.getBoundingClientRect()
-    const progress = Math.min(1, Math.max(0, (viewport * 0.9 - rect.top) / (rect.height + viewport * 0.4)))
-    stepsBar.style.setProperty("--p", reduced ? "1" : progress.toFixed(3))
+
+// Pinned convergence: four sessions collapse into one group chat.
+const converge = $("[data-scene='converge']")
+if (converge && !reduced) {
+  converge.classList.add("is-live")
+  scenes.push(() => {
+    const rect = converge.getBoundingClientRect()
+    const travel = rect.height - window.innerHeight
+    converge.style.setProperty("--p", clamp01(-rect.top / travel).toFixed(4))
+  })
+}
+
+// How it works: horizontal pinned track when wide, drawn timeline when narrow.
+const how = $("[data-scene='how']")
+const track = how ? $("[data-track]", how) : null
+const steps = track ? $$(".step", track) : []
+const wide = window.matchMedia("(min-width: 1081px)")
+let travel = 0
+function layoutHow() {
+  if (!how || !track) return
+  const useTrack = wide.matches && !reduced
+  how.classList.toggle("how--track", useTrack)
+  how.classList.toggle("is-live", useTrack)
+  if (useTrack) {
+    travel = Math.max(0, track.scrollWidth - window.innerWidth)
+    how.style.setProperty("--how-h", `${window.innerHeight + travel}px`)
+  } else {
+    how.style.removeProperty("--how-h")
+    how.style.removeProperty("--tx")
   }
 }
-window.addEventListener("scroll", () => {
-  if (!ticking) {
-    ticking = true
-    requestAnimationFrame(updateScrub)
+if (how && track) {
+  layoutHow()
+  wide.addEventListener?.("change", () => { layoutHow(); frame() })
+  scenes.push(() => {
+    const rect = how.getBoundingClientRect()
+    let progress
+    let active
+    if (how.classList.contains("how--track")) {
+      progress = travel > 0 ? clamp01(-rect.top / travel) : 1
+      how.style.setProperty("--tx", (progress * travel).toFixed(1))
+      active = Math.min(steps.length - 1, Math.round(progress * (steps.length - 1)))
+    } else {
+      const anchor = window.innerHeight * 0.6
+      progress = reduced ? 1 : clamp01((anchor - track.getBoundingClientRect().top) / track.offsetHeight)
+      active = -1
+      steps.forEach((step, index) => {
+        if (step.getBoundingClientRect().top < anchor) active = index
+      })
+    }
+    how.style.setProperty("--p", progress.toFixed(4))
+    steps.forEach((step, index) => step.classList.toggle("is-active", index === active))
+  })
+}
+
+// CTA headline: letters fly in from scattered positions and assemble.
+const assemble = $("[data-assemble]")
+if (assemble) {
+  const text = assemble.textContent.trim()
+  assemble.setAttribute("aria-label", text)
+  assemble.textContent = ""
+  let seed = 7
+  const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280) * 2 - 1
+  text.split(" ").forEach((word, wordIndex, words) => {
+    const wrap = document.createElement("span")
+    wrap.className = "word"
+    wrap.setAttribute("aria-hidden", "true")
+    for (const char of word) {
+      const span = document.createElement("span")
+      span.className = "ch"
+      span.textContent = char
+      span.style.setProperty("--ax", (rand() * 160).toFixed(0))
+      span.style.setProperty("--ay", (rand() * 120 + 40).toFixed(0))
+      span.style.setProperty("--ar", (rand() * 50).toFixed(0))
+      wrap.append(span)
+    }
+    assemble.append(wrap)
+    if (wordIndex < words.length - 1) assemble.append(" ")
+  })
+  if (!reduced) {
+    scenes.push(() => {
+      const rect = assemble.getBoundingClientRect()
+      const q = clamp01((window.innerHeight * 0.95 - rect.top) / (window.innerHeight * 0.5))
+      const eased = 1 - Math.pow(1 - q, 3)
+      assemble.style.setProperty("--q", eased.toFixed(4))
+    })
   }
-}, { passive: true })
-window.addEventListener("resize", updateScrub, { passive: true })
-updateScrub()
+}
+
+// Page progress in the nav.
+scenes.push(() => {
+  const max = root.scrollHeight - window.innerHeight
+  nav?.style.setProperty("--sp", max > 0 ? clamp01(window.scrollY / max).toFixed(4) : "0")
+})
+
+let queued = false
+function frame() {
+  queued = false
+  for (const scene of scenes) scene()
+}
+const requestFrame = () => {
+  if (!queued) {
+    queued = true
+    requestAnimationFrame(frame)
+  }
+}
+window.addEventListener("scroll", requestFrame, { passive: true })
+window.addEventListener("resize", () => { layoutHow(); requestFrame() }, { passive: true })
+frame()
 
 /* ---------- Hero TUI demo ---------- */
 const demo = $("[data-demo]")

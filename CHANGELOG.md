@@ -24,6 +24,11 @@ prerelease history.
   Every previous `/ensemble/<page>` URL redirects to its `/ensemble/docs/<page>`
   home, and the docs theme now uses the Ensemble brand colours with dark mode
   as the default.
+- Adds scroll-driven scenes to the landing page. In the first, four separate
+  sessions collapse into one group chat. "How it works" becomes a pinned
+  horizontal track on wide screens and a drawn timeline on phones, and the
+  closing headline assembles letter by letter. Fixes an empty gap in the
+  "Local by design" tile on narrow screens.
 
 ## [0.1.2] - 2026-12-10
 
