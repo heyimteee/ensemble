@@ -35,6 +35,7 @@
 </div>
 
 <header class="nav" data-nav>
+  <div class="nav__progress" aria-hidden="true"></div>
   <div class="nav__inner">
     <a class="brand" href="/ensemble/" aria-label="Ensemble home">
       <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
@@ -93,7 +94,7 @@
     </div>
 
     <!-- Live TUI illustration -->
-    <div class="wrap stage-wrap rise" style="--d:5">
+    <div class="wrap stage-wrap rise" style="--d:5" data-scene="stage">
       <div class="stage" data-tilt>
         <div class="stage__glow" aria-hidden="true"></div>
         <figure class="tui" data-demo aria-labelledby="demo-caption">
@@ -154,49 +155,107 @@
     </div>
   </section>
 
-  <!-- PROBLEM -->
-  <section class="statement" aria-labelledby="statement-title">
-    <div class="wrap">
-      <p class="eyebrow reveal">The problem</p>
-      <h2 id="statement-title" class="statement__text" data-scrub>
-        One OpenCode session is one conversation. Real work splits across research,
-        review, implementation, and follow-up — so you copy context between sessions
-        and lose track of who is doing what.
-      </h2>
-      <p class="statement__answer reveal">Ensemble gives those agents <span class="grad">one shared space.</span></p>
+  <!-- PROBLEM: pinned convergence scene -->
+  <section class="converge" data-scene="converge" aria-labelledby="converge-title">
+    <h2 id="converge-title" class="sr-only">One session is one conversation. Real work needs four of them, so you copy context between sessions. Ensemble turns them into one shared space.</h2>
+    <div class="pin">
+      <div class="wrap converge__inner">
+        <div class="converge__copy" aria-hidden="true">
+          <p class="eyebrow">The problem</p>
+          <div class="lines">
+            <p class="line-swap l1">One session is <br>one conversation.</p>
+            <p class="line-swap l2">Real work needs <br><span class="warn">four of them.</span></p>
+            <p class="line-swap l3">Ensemble makes it <br><span class="grad">one shared space.</span></p>
+          </div>
+          <p class="converge__sub">
+            <span class="sub sub1">Research, review, build, follow-up. Each one starts from zero.</span>
+            <span class="sub sub2">So you paste the same context, again and again.</span>
+            <span class="sub sub3">One group chat. One leader. Every task visible.</span>
+          </p>
+        </div>
+        <div class="converge__stage" aria-hidden="true">
+          <div class="sess" style="--x:-26;--y:-22;--r:-7;--k:0">
+            <div class="sess__head"><i></i>session · research</div>
+            <div class="sess__body"><span class="ln w70"></span><span class="ln w45"></span><span class="paste">↳ pasted context</span></div>
+          </div>
+          <div class="sess" style="--x:24;--y:-26;--r:6;--k:1">
+            <div class="sess__head"><i></i>session · review</div>
+            <div class="sess__body"><span class="ln w55"></span><span class="ln w80"></span><span class="paste">↳ pasted context</span></div>
+          </div>
+          <div class="sess" style="--x:-22;--y:24;--r:5;--k:2">
+            <div class="sess__head"><i></i>session · build</div>
+            <div class="sess__body"><span class="ln w80"></span><span class="ln w40"></span><span class="paste">↳ pasted context</span></div>
+          </div>
+          <div class="sess" style="--x:27;--y:21;--r:-5;--k:3">
+            <div class="sess__head"><i></i>session · follow-up</div>
+            <div class="sess__body"><span class="ln w60"></span><span class="ln w50"></span><span class="paste">↳ who owns this?</span></div>
+          </div>
+          <div class="hub">
+            <div class="hub__head"><span class="hub__hash">#</span>acme-notes <span class="hub__avs"><span class="av av--nova">N</span><span class="av av--ada">A</span><span class="av av--rook">R</span></span></div>
+            <div class="hub__msg"><span class="av av--you">Y</span><span>Ship CSV export, reviewed.</span></div>
+            <div class="hub__msg"><span class="av av--nova">N</span><span><b class="mention">$Ada</b> builds · <b class="mention">$Rook</b> reviews</span></div>
+            <div class="hub__work"><b class="s s--working">WORKING</b><b class="s s--queued">QUEUED</b><b class="s s--replied">REPLIED</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="pin__progress" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
-  <!-- HOW -->
-  <section id="how" class="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="section-head reveal">
+  <!-- HOW: horizontal pinned track on wide screens, vertical timeline on narrow -->
+  <section id="how" class="how" data-scene="how" aria-labelledby="how-title">
+    <div class="pin how__pin">
+      <div class="wrap how__head">
         <p class="eyebrow">How it works</p>
-        <h2 id="how-title">Talk to the group.<br><span class="muted">The team does the routing.</span></h2>
+        <h2 id="how-title">Talk to the group. <span class="muted">The team does the routing.</span></h2>
       </div>
-      <ol class="steps" data-steps>
-        <li class="step reveal" style="--d:0">
-          <span class="step__n">01</span>
-          <h3>Message the group</h3>
-          <p>An unaddressed message goes to the leader. <code>$Name</code> reaches a teammate directly; <code>@path</code> references a workspace file.</p>
-        </li>
-        <li class="step reveal" style="--d:1">
-          <span class="step__n">02</span>
-          <h3>The leader routes</h3>
-          <p>It answers itself or delegates with a typed brief — always inside a dispatch budget, so work can't fan out forever.</p>
-        </li>
-        <li class="step reveal" style="--d:2">
-          <span class="step__n">03</span>
-          <h3>Work stays visible</h3>
-          <p>Every turn and delegation becomes a Work item with an honest state, from <b class="s s--queued">QUEUED</b> to <b class="s s--replied">REPLIED</b>.</p>
-        </li>
-        <li class="step reveal" style="--d:3">
-          <span class="step__n">04</span>
-          <h3>Open the real session</h3>
-          <p>Press <kbd>o</kbd> on any Work item to inspect that agent's native OpenCode session. <kbd>F2</kbd> brings you back.</p>
-        </li>
-      </ol>
-      <div class="steps__rail" aria-hidden="true"><i data-steps-bar></i></div>
+      <div class="how__viewport">
+        <ol class="steps" data-track>
+          <li class="step">
+            <span class="step__n">01</span>
+            <div class="step__art" aria-hidden="true">
+              <div class="bubble"><span class="av av--you">Y</span><span><b class="mention">$Rook</b> check <b class="path">@src/export.ts</b></span></div>
+              <div class="bubble bubble--leader"><span class="av av--you">Y</span><span>summarize the open risks</span><em>→ leader</em></div>
+            </div>
+            <h3>Message the group</h3>
+            <p>An unaddressed message goes to the leader. <code>$Name</code> reaches a teammate directly; <code>@path</code> references a workspace file.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">02</span>
+            <div class="step__art" aria-hidden="true">
+              <svg class="route" viewBox="0 0 260 110">
+                <path d="M60 55 C 120 55, 130 22, 196 22"/><path d="M60 55 C 120 55, 130 88, 196 88"/>
+                <circle class="route__dot" r="4"><animateMotion dur="2s" repeatCount="indefinite" path="M60 55 C 120 55, 130 22, 196 22"/></circle>
+                <circle class="route__dot" r="4"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M60 55 C 120 55, 130 88, 196 88"/></circle>
+                <g><rect x="18" y="38" width="44" height="34" rx="9" fill="#6db3ff"/><text x="40" y="60">N</text></g>
+                <g><rect x="196" y="6" width="44" height="32" rx="9" fill="#52c78a"/><text x="218" y="27">A</text></g>
+                <g><rect x="196" y="72" width="44" height="32" rx="9" fill="#c4a1ff"/><text x="218" y="93">R</text></g>
+              </svg>
+              <div class="hopmeter"><span>hops</span><i></i><span>2 / 8</span></div>
+            </div>
+            <h3>The leader routes</h3>
+            <p>It answers itself or delegates with a typed brief, always inside a dispatch budget, so work can't fan out forever.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">03</span>
+            <div class="step__art" aria-hidden="true">
+              <div class="flip"><b class="s s--queued">QUEUED</b><b class="s s--working">WORKING</b><b class="s s--replied">REPLIED</b></div>
+              <div class="flip flip--2"><b class="s s--waiting">WAITING</b><b class="s s--needs">NEEDS YOU</b><b class="s s--replied">REPLIED</b></div>
+            </div>
+            <h3>Work stays visible</h3>
+            <p>Every turn and delegation becomes a Work item with an honest state until it reaches a final one.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">04</span>
+            <div class="step__art step__art--keys" aria-hidden="true">
+              <kbd class="bigkey">o</kbd><span class="keyarrow">⇄</span><kbd class="bigkey bigkey--wide">F2</kbd>
+            </div>
+            <h3>Open the real session</h3>
+            <p>Press <kbd>o</kbd> on any Work item to inspect that agent's native OpenCode session. <kbd>F2</kbd> brings you back.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="wrap how__rail" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
@@ -346,7 +405,7 @@
         <rect class="bar bar--2" x="26" y="13" width="11" height="38" rx="3"/>
         <rect class="bar bar--3" x="41" y="22" width="10" height="24" rx="3"/>
       </svg>
-      <h2 id="cta-title">Assemble your team.</h2>
+      <h2 id="cta-title" class="assemble" data-assemble>Assemble your team.</h2>
       <p class="muted">One command. Your providers, your files, your terminal.</p>
       <div class="install install--center" data-copy="opencode plugin add @heyimteee/ensemble@0.1.2">
         <span class="install__prompt" aria-hidden="true">$</span>

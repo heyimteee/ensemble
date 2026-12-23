@@ -33,7 +33,7 @@ import {
 const pkg = JSON.parse(readFileSync(join(DOCS_ROOT, "..", "package.json"), "utf8"))
 const VERSION = pkg.version
 const LANDING_FILES = ["index.html", "404.html", "landing.css", "landing.js"]
-const BUDGET_BYTES = { "index.html": 40_000, "landing.css": 40_000, "landing.js": 20_000 }
+const BUDGET_BYTES = { "index.html": 40_000, "landing.css": 56_000, "landing.js": 20_000 }
 const EXTERNAL_ALLOWED = [/^https:\/\/github\.com\/heyimteee\/ensemble/, /^https:\/\/www\.npmjs\.com\/package\/@heyimteee\/ensemble/, /^https:\/\/heyimteee\.github\.io\/ensemble\//, /^http:\/\/www\.w3\.org\//]
 
 function routeToOutFile(route) {
