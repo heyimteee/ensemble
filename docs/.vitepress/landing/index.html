@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ensemble — your agent team, inside OpenCode</title>
+<meta name="description" content="Ensemble is a persistent agent team inside OpenCode: named agents share one group chat, a leader routes the work, every task stays visible, and each agent's native session runs underneath.">
+<link rel="canonical" href="https://heyimteee.github.io/ensemble/">
+<meta name="theme-color" content="#07090d">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/ensemble/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ensemble">
+<meta property="og:title" content="Ensemble — your agent team, inside OpenCode">
+<meta property="og:description" content="Named agents, one group chat, a leader who routes the work, and every agent's native OpenCode session underneath.">
+<meta property="og:url" content="https://heyimteee.github.io/ensemble/">
+<meta property="og:image" content="https://heyimteee.github.io/ensemble/docs/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ensemble">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ensemble — your agent team, inside OpenCode">
+<meta name="twitter:description" content="Named agents, one group chat, a leader who routes the work, and every agent's native OpenCode session underneath.">
+<meta name="twitter:image" content="https://heyimteee.github.io/ensemble/docs/og-image.png">
+<link rel="stylesheet" href="/ensemble/landing.css?v=__VERSION__">
+<script type="module" src="/ensemble/landing.js?v=__VERSION__"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="aurora aurora--a"></div>
+  <div class="aurora aurora--b"></div>
+  <div class="grid"></div>
+</div>
+
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a class="brand" href="/ensemble/" aria-label="Ensemble home">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect class="bar bar--1" x="11" y="18" width="11" height="28" rx="3"/>
+        <rect class="bar bar--2" x="26" y="13" width="11" height="38" rx="3"/>
+        <rect class="bar bar--3" x="41" y="22" width="10" height="24" rx="3"/>
+      </svg>
+      <span>Ensemble</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="/ensemble/docs/">Docs</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="icon-link" href="https://github.com/heyimteee/ensemble" aria-label="Ensemble on GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+      <a class="btn btn--small" href="/ensemble/docs/getting-started/quickstart">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__copy">
+      <a class="pill rise" style="--d:0" href="/ensemble/docs/operations/release-notes-0.1.2">
+        <span class="pill__dot" aria-hidden="true"></span>
+        v0.1.2 is out <span class="pill__sep" aria-hidden="true">·</span> OpenCode plugin <span class="pill__arrow" aria-hidden="true">→</span>
+      </a>
+      <h1 class="hero__title">
+        <span class="line"><span class="rise" style="--d:1">Your agent team,</span></span>
+        <span class="line"><span class="rise grad" style="--d:2">inside OpenCode.</span></span>
+      </h1>
+      <p class="hero__lede rise" style="--d:3">
+        Named agents share one group chat. A leader routes the work. Every task
+        stays visible until it finishes — and each agent's native session runs
+        right underneath.
+      </p>
+      <div class="hero__cta rise" style="--d:4">
+        <div class="install" data-copy="opencode plugin add @heyimteee/ensemble@0.1.2">
+          <span class="install__prompt" aria-hidden="true">$</span>
+          <code>opencode plugin add <b>@heyimteee/ensemble@0.1.2</b></code>
+          <button class="install__copy" type="button" aria-label="Copy install command">
+            <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <svg class="i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </button>
+        </div>
+        <div class="hero__buttons">
+          <a class="btn btn--primary" href="/ensemble/docs/">Read the docs <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="https://github.com/heyimteee/ensemble">View on GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live TUI illustration -->
+    <div class="wrap stage-wrap rise" style="--d:5">
+      <div class="stage" data-tilt>
+        <div class="stage__glow" aria-hidden="true"></div>
+        <figure class="tui" data-demo aria-labelledby="demo-caption">
+          <div class="tui__chrome" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="tui__title">opencode — <b>ensemble</b> · #acme-notes</span>
+            <span class="tui__size">140×40</span>
+          </div>
+          <div class="tui__body" aria-hidden="true">
+            <aside class="pane rail">
+              <div class="pane__label">Agents</div>
+              <ul class="roster">
+                <li data-agent="nova"><span class="av av--nova">N</span><span class="roster__name">Nova <em>★ leader</em></span><span class="roster__dot"></span></li>
+                <li data-agent="ada"><span class="av av--ada">A</span><span class="roster__name">Ada <em>Build</em></span><span class="roster__dot"></span></li>
+                <li data-agent="rook"><span class="av av--rook">R</span><span class="roster__name">Rook <em>Review</em></span><span class="roster__dot"></span></li>
+              </ul>
+              <div class="pane__label">Workspaces</div>
+              <div class="ws"><span class="ws__hash">#</span>acme-notes</div>
+              <div class="rail__foot"><kbd>h</kbd> rail <kbd>a</kbd> agent <kbd>n</kbd> new</div>
+            </aside>
+            <section class="pane chat">
+              <div class="pane__label">Group · #acme-notes</div>
+              <div class="chat__log" data-log></div>
+              <div class="composer"><span class="composer__caret">›</span><span class="composer__text" data-composer></span><span class="cursor"></span></div>
+            </section>
+            <aside class="pane work">
+              <div class="pane__label work__label">Work <span class="tabs"><b>ACTIVE</b> HISTORY</span></div>
+              <div class="work__list" data-work></div>
+              <div class="budget">
+                <div class="budget__row"><span>group hops</span><span data-hops>0 / 8</span></div>
+                <div class="budget__track"><i data-hop-bar></i></div>
+              </div>
+            </aside>
+            <div class="native" data-native>
+              <div class="native__head"><span class="av av--ada">A</span> native session · <b>Ada</b> · Build CSV export</div>
+              <div class="native__log" data-native-log></div>
+              <div class="native__foot"><kbd>F2</kbd> back to Ensemble</div>
+            </div>
+            <div class="keycast" data-keycast></div>
+          </div>
+          <div class="tui__status" aria-hidden="true">
+            <span class="status__brand">ENSEMBLE</span>
+            <span>#acme-notes</span>
+            <span>leader Nova</span>
+            <span class="status__push">3 agents</span>
+            <span><kbd>i</kbd> compose</span>
+            <span><kbd>o</kbd> open session</span>
+          </div>
+          <figcaption id="demo-caption" class="sr-only">
+            Illustrative animation of the Ensemble terminal UI: you ask the group for a CSV export,
+            the leader Nova delegates the build to Ada and the review to Rook, both work items move
+            from queued to replied in the Work pane, the native session for Ada opens to show its
+            tool calls, and Nova posts the final synthesis.
+          </figcaption>
+        </figure>
+      </div>
+      <p class="stage__note">Illustrative animation of the terminal UI. <a href="/ensemble/docs/concepts/workspace-shell">See real captures in the docs →</a></p>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="statement" aria-labelledby="statement-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">The problem</p>
+      <h2 id="statement-title" class="statement__text" data-scrub>
+        One OpenCode session is one conversation. Real work splits across research,
+        review, implementation, and follow-up — so you copy context between sessions
+        and lose track of who is doing what.
+      </h2>
+      <p class="statement__answer reveal">Ensemble gives those agents <span class="grad">one shared space.</span></p>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Talk to the group.<br><span class="muted">The team does the routing.</span></h2>
+      </div>
+      <ol class="steps" data-steps>
+        <li class="step reveal" style="--d:0">
+          <span class="step__n">01</span>
+          <h3>Message the group</h3>
+          <p>An unaddressed message goes to the leader. <code>$Name</code> reaches a teammate directly; <code>@path</code> references a workspace file.</p>
+        </li>
+        <li class="step reveal" style="--d:1">
+          <span class="step__n">02</span>
+          <h3>The leader routes</h3>
+          <p>It answers itself or delegates with a typed brief — always inside a dispatch budget, so work can't fan out forever.</p>
+        </li>
+        <li class="step reveal" style="--d:2">
+          <span class="step__n">03</span>
+          <h3>Work stays visible</h3>
+          <p>Every turn and delegation becomes a Work item with an honest state, from <b class="s s--queued">QUEUED</b> to <b class="s s--replied">REPLIED</b>.</p>
+        </li>
+        <li class="step reveal" style="--d:3">
+          <span class="step__n">04</span>
+          <h3>Open the real session</h3>
+          <p>Press <kbd>o</kbd> on any Work item to inspect that agent's native OpenCode session. <kbd>F2</kbd> brings you back.</p>
+        </li>
+      </ol>
+      <div class="steps__rail" aria-hidden="true"><i data-steps-bar></i></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">What you get</p>
+        <h2 id="features-title">A team that remembers,<br><span class="muted">and work you can actually see.</span></h2>
+      </div>
+      <div class="bento">
+        <article class="tile tile--team reveal" data-spot>
+          <div class="tile__copy">
+            <h3>Persistent teammates</h3>
+            <p>Named agents with lasting instructions, models, backup models, skills, and memory. Configure a teammate once; reuse them across projects.</p>
+          </div>
+          <div class="team" aria-hidden="true">
+            <div class="agent-card" style="--d:0"><span class="av av--nova">N</span><div><b>Nova</b><small>Research · leader</small></div><span class="chip">memory</span></div>
+            <div class="agent-card" style="--d:1"><span class="av av--ada">A</span><div><b>Ada</b><small>Build</small></div><span class="chip">skills</span></div>
+            <div class="agent-card" style="--d:2"><span class="av av--rook">R</span><div><b>Rook</b><small>Review</small></div><span class="chip">backup model</span></div>
+          </div>
+        </article>
+
+        <article class="tile tile--states reveal" data-spot>
+          <div class="tile__copy">
+            <h3>Honest states</h3>
+            <p>Running, waiting on you, or actually broken — you always know which.</p>
+          </div>
+          <div class="ticker" aria-hidden="true">
+            <div class="ticker__track">
+              <b class="s s--queued">QUEUED</b><b class="s s--working">WORKING</b><b class="s s--waiting">WAITING</b><b class="s s--retrying">RETRYING</b><b class="s s--needs">NEEDS YOU</b><b class="s s--replied">REPLIED</b><b class="s s--failed">FAILED</b><b class="s s--stalled">STALLED</b><b class="s s--cancelled">CANCELLED</b>
+              <b class="s s--queued">QUEUED</b><b class="s s--working">WORKING</b><b class="s s--waiting">WAITING</b><b class="s s--retrying">RETRYING</b><b class="s s--needs">NEEDS YOU</b><b class="s s--replied">REPLIED</b><b class="s s--failed">FAILED</b><b class="s s--stalled">STALLED</b><b class="s s--cancelled">CANCELLED</b>
+            </div>
+          </div>
+          <ul class="sr-only">
+            <li>QUEUED</li><li>WORKING</li><li>WAITING</li><li>RETRYING</li><li>NEEDS YOU</li><li>REPLIED</li><li>FAILED</li><li>STALLED</li><li>CANCELLED</li>
+          </ul>
+        </article>
+
+        <article class="tile tile--budget reveal" data-spot>
+          <div class="tile__copy">
+            <h3>Bounded delegation</h3>
+            <p>Four budget layers cap every command. Running out is a controlled stop, not a runaway.</p>
+          </div>
+          <div class="meters" aria-hidden="true">
+            <div class="meter" style="--w:.42;--d:0"><span>Task</span><i></i></div>
+            <div class="meter meter--full" style="--w:1;--d:1"><span>Group</span><i></i></div>
+            <div class="meter" style="--w:.58;--d:2"><span>Command</span><i></i></div>
+            <div class="meter" style="--w:.3;--d:3"><span>Depth</span><i></i></div>
+            <span class="stop">controlled stop</span>
+          </div>
+        </article>
+
+        <article class="tile tile--native reveal" data-spot>
+          <div class="tile__copy">
+            <h3>Native sessions, not a black box</h3>
+            <p>Each agent runs in its own OpenCode session. You keep the host's tools, logs, and transcript.</p>
+          </div>
+          <div class="mini" aria-hidden="true">
+            <div class="mini__line"><span class="tool">read</span> src/notes.ts</div>
+            <div class="mini__line"><span class="tool">edit</span> src/export.ts <span class="add">+42</span></div>
+            <div class="mini__line"><span class="tool">bash</span> npm test</div>
+            <div class="mini__line ok">✓ 4 passed</div>
+          </div>
+        </article>
+
+        <article class="tile tile--sync reveal" data-spot>
+          <div class="tile__copy">
+            <h3>One team, every location</h3>
+            <p>Roster, membership, and bindings are shared across OpenCode locations. The same team follows you between projects and terminals.</p>
+          </div>
+          <svg class="sync" viewBox="0 0 320 150" aria-hidden="true">
+            <path class="sync__path" d="M60 40 C 120 40, 120 75, 160 75"/>
+            <path class="sync__path" d="M60 110 C 120 110, 120 75, 160 75"/>
+            <path class="sync__path" d="M260 75 L 160 75"/>
+            <circle class="sync__pulse" r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M60 40 C 120 40, 120 75, 160 75"/></circle>
+            <circle class="sync__pulse" r="3"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite" path="M60 110 C 120 110, 120 75, 160 75"/></circle>
+            <circle class="sync__pulse" r="3"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M260 75 L 160 75"/></circle>
+            <g class="sync__node"><rect x="12" y="24" width="96" height="32" rx="8"/><text x="60" y="44">~/dev/api</text></g>
+            <g class="sync__node"><rect x="12" y="94" width="96" height="32" rx="8"/><text x="60" y="114">~/dev/web</text></g>
+            <g class="sync__node"><rect x="212" y="59" width="96" height="32" rx="8"/><text x="260" y="79">~/dev/notes</text></g>
+            <g class="sync__core"><circle cx="160" cy="75" r="22"/><rect x="149" y="66" width="5" height="16" rx="1.5" fill="#6db3ff"/><rect x="157" y="62" width="5" height="22" rx="1.5" fill="#9ccbff"/><rect x="165" y="68" width="5" height="12" rx="1.5" fill="#52c78a"/></g>
+          </svg>
+        </article>
+
+        <article class="tile tile--local reveal" data-spot>
+          <div class="tile__copy">
+            <h3>Local by design</h3>
+            <p>Not a hosted service and not a model. Ensemble runs in your OpenCode install, with your providers and your files.</p>
+          </div>
+          <ul class="checks">
+            <li>No telemetry. Uploads nothing.</li>
+            <li>Uses the models your host reports.</li>
+            <li>OpenCode permissions stay in charge.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="facts" aria-label="Verification facts">
+    <div class="wrap facts__row reveal">
+      <div class="fact"><b>3</b><span>OpenCode hosts verified: 2.2.6, 2.2.7, 2.3.0</span></div>
+      <div class="fact"><b>80×24</b><span>smallest tested terminal</span></div>
+      <div class="fact"><b>Node 22.23.4+</b><span>runtime floor</span></div>
+      <div class="fact"><b>0</b><span>telemetry calls</span></div>
+      <div class="fact"><b>MIT</b><span>open source license</span></div>
+    </div>
+  </section>
+
+  <!-- QUICKSTART -->
+  <section id="quickstart" class="quick" aria-labelledby="quick-title">
+    <div class="wrap quick__grid">
+      <div class="section-head reveal">
+        <p class="eyebrow">Quickstart</p>
+        <h2 id="quick-title">From install to a<br><span class="grad">finished work item.</span></h2>
+        <p class="muted">Two agents, one workspace, one message. On Linux with tmux and OpenCode 2.2.6, 2.2.7, or 2.3.0.</p>
+        <a class="btn btn--ghost" href="/ensemble/docs/getting-started/quickstart">Full quickstart <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="qsteps">
+        <li class="qstep reveal" style="--d:0">
+          <span class="qstep__n">1</span>
+          <div><h3>Install the plugin</h3><pre><code><span class="c">$</span> opencode plugin add @heyimteee/ensemble@0.1.2</code></pre></div>
+        </li>
+        <li class="qstep reveal" style="--d:1">
+          <span class="qstep__n">2</span>
+          <div><h3>Open Ensemble</h3><pre><code><span class="c">›</span> /ensemble</code></pre></div>
+        </li>
+        <li class="qstep reveal" style="--d:2">
+          <span class="qstep__n">3</span>
+          <div><h3>Build your team</h3><p><kbd>h</kbd> then <kbd>a</kbd> creates an agent. <kbd>n</kbd> creates a workspace and picks its leader.</p></div>
+        </li>
+        <li class="qstep reveal" style="--d:3">
+          <span class="qstep__n">4</span>
+          <div><h3>Send the first message</h3><p><kbd>i</kbd> focuses the composer. The leader answers or delegates, and the Work pane shows it happen.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap cta__box reveal" data-spot>
+      <svg class="cta__mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect class="bar bar--1" x="11" y="18" width="11" height="28" rx="3"/>
+        <rect class="bar bar--2" x="26" y="13" width="11" height="38" rx="3"/>
+        <rect class="bar bar--3" x="41" y="22" width="10" height="24" rx="3"/>
+      </svg>
+      <h2 id="cta-title">Assemble your team.</h2>
+      <p class="muted">One command. Your providers, your files, your terminal.</p>
+      <div class="install install--center" data-copy="opencode plugin add @heyimteee/ensemble@0.1.2">
+        <span class="install__prompt" aria-hidden="true">$</span>
+        <code>opencode plugin add <b>@heyimteee/ensemble@0.1.2</b></code>
+        <button class="install__copy" type="button" aria-label="Copy install command">
+          <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <svg class="i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        </button>
+      </div>
+      <div class="hero__buttons hero__buttons--center">
+        <a class="btn btn--primary" href="/ensemble/docs/getting-started/">Get started <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/ensemble/docs/getting-started/what-is-ensemble">What is Ensemble?</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <a class="brand brand--small" href="/ensemble/" aria-label="Ensemble home">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect class="bar bar--1" x="11" y="18" width="11" height="28" rx="3"/>
+        <rect class="bar bar--2" x="26" y="13" width="11" height="38" rx="3"/>
+        <rect class="bar bar--3" x="41" y="22" width="10" height="24" rx="3"/>
+      </svg>
+      <span>Ensemble</span>
+    </a>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="/ensemble/docs/">Documentation</a>
+      <a href="/ensemble/docs/support/">Support</a>
+      <a href="/ensemble/docs/security/">Security</a>
+      <a href="/ensemble/docs/privacy/">Privacy</a>
+      <a href="https://github.com/heyimteee/ensemble">GitHub</a>
+      <a href="https://www.npmjs.com/package/@heyimteee/ensemble">npm</a>
+    </nav>
+    <p class="foot__fine">MIT licensed · Ensemble is an independent plugin for OpenCode.</p>
+  </div>
+</footer>
+</body>
+</html>

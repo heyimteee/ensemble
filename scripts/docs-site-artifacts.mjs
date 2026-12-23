@@ -243,7 +243,7 @@ function verifyBuild() {
     requirePattern(html, /<meta name="description" content="[^"]+"/, label, failures)
     requirePattern(html, /<link rel="canonical" href="https:\/\/heyimteee\.github\.io\/ensemble\//, label, failures)
     requirePattern(html, /<meta property="og:title" content="[^"]+"/, label, failures)
-    requirePattern(html, /<meta property="og:image" content="https:\/\/heyimteee\.github\.io\/ensemble\/og-image\.png"/, label, failures)
+    requirePattern(html, /<meta property="og:image" content="https:\/\/heyimteee\.github\.io\/ensemble\/docs\/og-image\.png"/, label, failures)
     if (ANALYTICS_PATTERNS.some((pattern) => pattern.test(html))) {
       failures.push(`${label}: contains an external analytics reference`)
     }

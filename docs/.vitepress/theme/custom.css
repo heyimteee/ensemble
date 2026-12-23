@@ -188,3 +188,74 @@
 :root {
   --vp-code-lang-color: var(--vp-c-text-2);
 }
+
+/* Brand theme shared with the landing page at /ensemble/. Light-mode brand
+   colours keep WCAG AA (5.7:1 on white); dark mode uses the logo blues. */
+:root {
+  --vp-c-brand-1: #1a64c4;
+  --vp-c-brand-2: #1557ad;
+  --vp-c-brand-3: #1a64c4;
+  --vp-c-brand-soft: rgba(26, 100, 196, 0.12);
+  --vp-button-brand-bg: #1a64c4;
+  --vp-button-brand-hover-bg: #1557ad;
+  --vp-button-brand-active-bg: #12498f;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-active-text: #ffffff;
+}
+
+.dark {
+  --vp-c-bg: #0b0e14;
+  --vp-c-bg-alt: #080b10;
+  --vp-c-bg-soft: #121722;
+  --vp-c-bg-elv: #121722;
+  --vp-c-divider: rgba(255, 255, 255, 0.09);
+  --vp-c-gutter: #05070a;
+  --vp-c-brand-1: #6db3ff;
+  --vp-c-brand-2: #9ccbff;
+  --vp-c-brand-3: #6db3ff;
+  --vp-c-brand-soft: rgba(109, 179, 255, 0.14);
+  --vp-button-brand-bg: #6db3ff;
+  --vp-button-brand-hover-bg: #9ccbff;
+  --vp-button-brand-active-bg: #9ccbff;
+  --vp-button-brand-text: #07090d;
+  --vp-button-brand-hover-text: #07090d;
+  --vp-button-brand-active-text: #07090d;
+}
+
+.dark .VPNavBar:not(.home).has-sidebar .content-body,
+.dark .VPNavBar:not(.has-sidebar) .content-body {
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+}
+
+.vp-doc h1 {
+  letter-spacing: -0.03em;
+}
+
+.vp-doc a {
+  text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+/* Pages ease in on navigation. Transform/opacity only; off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .VPDoc .content-container {
+    animation: ensemble-doc-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .VPSidebarItem .link {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
+  }
+
+  .VPSidebarItem .link:hover {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes ensemble-doc-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

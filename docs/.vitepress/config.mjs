@@ -159,11 +159,13 @@ export default withMermaid(defineConfig({
   description: SITE_DESCRIPTION,
   base: BASE,
   srcDir: ".",
-  outDir: ".vitepress/dist",
+  // The Pages artifact root (.vitepress/dist) belongs to the landing page;
+  // scripts/docs-landing.mjs writes it after this build.
+  outDir: ".vitepress/dist/docs",
   cacheDir: ".vitepress/cache",
   cleanUrls: true,
   rewrites: REWRITES,
-  appearance: true,
+  appearance: "dark",
   lastUpdated: false,
   head: [
     ["link", { rel: "icon", href: FAVICON, type: "image/svg+xml" }],
@@ -223,7 +225,7 @@ export default withMermaid(defineConfig({
     darkModeSwitchTitle: "Switch to dark mode",
     socialLinks: [{ icon: "github", link: REPOSITORY_URL }],
     footer: {
-      message: "Released under the MIT License.",
+      message: 'Released under the MIT License. · <a href="https://heyimteee.github.io/ensemble/">Ensemble home</a>',
       copyright: "Ensemble documentation · stable 0.1.x",
     },
     editLink: {

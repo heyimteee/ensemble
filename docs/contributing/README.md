@@ -30,10 +30,19 @@ docs index.
 - [Evidence index](evidence.md): ADRs, verification records, implementation
   notes, assessments, and compatibility evidence.
 
+The published site has two parts. The landing page at
+`https://heyimteee.github.io/ensemble/` is hand-built HTML, CSS, and JavaScript
+in `docs/.vitepress/landing/`. The VitePress documentation is served under
+`https://heyimteee.github.io/ensemble/docs/`; every older `/ensemble/<page>` URL
+has a redirect stub to its `/ensemble/docs/<page>` home.
+
 Build the docs site locally with `npm run docs:site` and publish-preview it with
-`npm run docs:site:preview`. `npm run docs:site:build` runs the sidebar,
+`npm run docs:site:preview`, which serves the built landing page and docs
+together at `http://127.0.0.1:4173/ensemble/`. `npm run docs:site:build` runs the sidebar,
 reachability, redirect, SEO, sitemap, generated-artifact, and built-anchor checks
-before the VitePress build. `npm run docs:check` is the full local gate:
+around the VitePress build, then `scripts/docs-landing.mjs` writes the landing
+page, the legacy redirect stubs, and the root sitemap, and checks the landing
+page's links, size budget, and lack of external requests. `npm run docs:check` is the full local gate:
 Markdown lint, inventory, frontmatter, links and rendered anchors, Markdown
 fences, shell syntax, canonical version/host/Node claims, generated reference
 freshness, media, the VitePress build, and the built-site anchor crawl. CI runs
