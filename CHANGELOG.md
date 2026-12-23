@@ -12,8 +12,18 @@ prerelease history.
 
 ## [Unreleased]
 
-- No release is pending. `0.1.2` is the current stable release; prereleases
-  remain under the npm `next` tag.
+- No package release is pending. `0.1.2` is the current stable release;
+  prereleases remain under the npm `next` tag.
+
+### Documentation site
+
+- Adds an animated landing page at `https://heyimteee.github.io/ensemble/`. It
+  has no framework, web fonts, or external requests, and reduced motion shows
+  the final state.
+- Moves the documentation to `https://heyimteee.github.io/ensemble/docs/`.
+  Every previous `/ensemble/<page>` URL redirects to its `/ensemble/docs/<page>`
+  home, and the docs theme now uses the Ensemble brand colours with dark mode
+  as the default.
 
 ## [0.1.2] - 2026-12-10
 

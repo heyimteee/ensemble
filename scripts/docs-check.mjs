@@ -785,7 +785,7 @@ async function checkDocs(root = REPO_ROOT, { skipSiteBuild = false } = {}) {
       // The renderer and this crawler are independent checks: the renderer
       // catches source-level drift before a build, and the built HTML is the
       // final user-visible anchor contract.
-      builtAnchors = checkBuiltSiteAnchors(join(root, "docs", ".vitepress", "dist"), { base: BASE })
+      builtAnchors = checkBuiltSiteAnchors(OUT_DIR, { base: BASE })
       for (const failure of builtAnchors.failures) {
         failures.push(`built site: ${failure}`)
       }

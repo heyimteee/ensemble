@@ -291,7 +291,8 @@ deterministic fake smoke on OpenCode 2.2.6, 2.2.7, and 2.3.0; `node-matrix.yml` 
 `npm run verify` on Node 22.23.4, 24.22.1, and 26.12.1; `docs.yml` installs
 dependencies and runs the fast `npm run docs:check:fast` without a site build.
 `docs-site.yml` owns the single PR VitePress build, validates the built anchors,
-and deploys the Pages artifact only from `main` once the Pages environment is
+runs `scripts/docs-landing.mjs` for the landing page and legacy redirects, and
+deploys the Pages artifact only from `main` once the Pages environment is
 enabled. `docs-rationale.yml` reports the docs update or `docs-not-needed`
 decision; it is advisory until a maintainer adds it to the main ruleset.
 The old `latency.yml` is removed: the smoke profile lives in `verify.yml` and

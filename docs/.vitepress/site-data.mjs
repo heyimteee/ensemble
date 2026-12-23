@@ -11,9 +11,20 @@ import { fileURLToPath } from "node:url"
 
 const CONFIG_DIR = fileURLToPath(new URL(".", import.meta.url))
 export const DOCS_ROOT = resolve(CONFIG_DIR, "..")
-export const OUT_DIR = resolve(CONFIG_DIR, "dist")
-export const BASE = "/ensemble/"
-export const SITE_ORIGIN = "https://heyimteee.github.io/ensemble/"
+/**
+ * GitHub Pages serves one artifact at /ensemble/. The landing page owns the
+ * artifact root; VitePress builds the documentation under /ensemble/docs/.
+ * Routes in nav, sidebar, and checks stay base-relative, so moving the docs is
+ * a base change, not a page move.
+ */
+export const PAGES_DIR = resolve(CONFIG_DIR, "dist")
+export const OUT_DIR = resolve(PAGES_DIR, "docs")
+export const LANDING_DIR = resolve(CONFIG_DIR, "landing")
+export const PAGES_BASE = "/ensemble/"
+export const PAGES_ORIGIN = "https://heyimteee.github.io/ensemble/"
+export const DOCS_SEGMENT = "docs/"
+export const BASE = `${PAGES_BASE}${DOCS_SEGMENT}`
+export const SITE_ORIGIN = `${PAGES_ORIGIN}${DOCS_SEGMENT}`
 export const SITE_TITLE = "Ensemble"
 export const SITE_DESCRIPTION =
   "Persistent agent teams inside OpenCode: named agents, one group chat, visible work, and native sessions underneath."
